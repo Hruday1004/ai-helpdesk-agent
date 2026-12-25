@@ -388,7 +388,7 @@ ai-helpdesk-agent/
 
 ## 📄 License
 
-This project is open for educational, portfolio, and internal IT automation use. Add your preferred license (e.g., MIT) before publishing publicly.
+Released under the [MIT License](LICENSE).
 
 <p align="center">
   <sub>Built with ❤️ using Python, FastAPI, Scikit-learn, SQLite, optional Anthropic Claude &amp; Docker.</sub>
