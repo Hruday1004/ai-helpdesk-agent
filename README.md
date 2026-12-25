@@ -208,6 +208,15 @@ docker compose logs -f helpdesk-agent
 docker compose down
 ```
 
+### One-Click Cloud Deployment (Render / Railway)
+
+This repo includes [`render.yaml`](render.yaml), [`railway.json`](railway.json), and [`Procfile`](Procfile), and the `Dockerfile` automatically binds to the platform's `$PORT`:
+
+- **Render (Free tier)**: Push this repo to GitHub → sign in at [render.com](https://render.com) → **New + → Blueprint** → select `ai-helpdesk-agent` → click **Apply**. Render automatically builds the Docker container, generates a secure `JWT_SECRET_KEY`, and gives you a live HTTPS URL.
+- **Railway**: Push to GitHub → [railway.app](https://railway.app) → **New Project → Deploy from GitHub repo** → add `JWT_SECRET_KEY` in **Variables**.
+
+> **Note on SQLite on Free Cloud Tiers:** Render's free tier uses ephemeral storage (tickets/users reset when the container sleeps/redeploys). For permanent cloud persistence, attach a persistent disk on `/app/data` or swap to PostgreSQL.
+
 ---
 
 ## 📡 API Reference

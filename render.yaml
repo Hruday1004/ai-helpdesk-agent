@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: ai-helpdesk-agent
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_PATH
+        value: /app/data/helpdesk.db
+      - key: SEED_KB_ON_STARTUP
+        value: "true"
+      - key: API_KEY
+        value: ""
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: ANTHROPIC_API_KEY
+        sync: false
