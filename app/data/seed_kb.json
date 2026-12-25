@@ -1,0 +1,122 @@
+[
+  {
+    "id": "KB-001",
+    "title": "VPN Connection Troubleshooting & Error Codes",
+    "category": "network",
+    "tags": ["vpn", "cisco", "anyconnect", "wireguard", "remote access", "timeout", "dns"],
+    "source_url": "https://intranet.company.local/it/vpn-troubleshooting",
+    "content": "If you cannot connect to the corporate VPN, follow these steps:\n\n1. Verify Internet Connectivity: Open a browser and confirm you can reach a public site. If on hotel or public Wi-Fi, accept the captive portal terms first.\n\n2. Restart the VPN Client: Completely quit the VPN client (Cisco AnyConnect / WireGuard), wait 10 seconds, and relaunch it.\n\n3. Check Gateway Selection: Switch between the primary gateway (vpn-us-east.corp.internal) and backup gateway (vpn-us-west.corp.internal).\n\n4. Clear Cached Credentials & DNS: On Windows run `ipconfig /flushdns` in Command Prompt. On macOS run `sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder`.\n\n5. MFA Push Timeout (Error 412 / 401): Ensure your phone has internet access and system clock is set to automatic. Try entering the 6-digit TOTP code manually instead of push.\n\n6. Escalation: If the error persists after restarting or affects multiple colleagues, raise a Network ticket with your error code, OS version, and ISP name."
+  },
+  {
+    "id": "KB-002",
+    "title": "Multi-Factor Authentication (MFA) Reset & Lockout Recovery",
+    "category": "access_identity",
+    "tags": ["mfa", "2fa", "okta", "authenticator", "locked out", "new phone", "totp"],
+    "source_url": "https://intranet.company.local/it/mfa-reset",
+    "content": "When locked out of MFA or setting up a new mobile device:\n\n1. Self-Service Backup Code: Use one of the 10 recovery codes saved when you first enrolled in Okta / Microsoft Entra ID.\n\n2. Temporary Verification: If you have an existing trusted laptop session, navigate to Security Settings > Reset Authenticator to enroll your new phone.\n\n3. Complete Lockout: For security reasons, AI agents and automated tools cannot bypass MFA. An Identity & Access engineer must verify your identity via live video call with your manager or corporate badge before resetting MFA.\n\n4. Repeated Failed Attempts: Accounts lock automatically after 5 consecutive failed MFA attempts for 30 minutes. Contact IT Security immediately if you receive unexpected MFA push notifications (possible MFA fatigue attack)."
+  },
+  {
+    "id": "KB-003",
+    "title": "Corporate Password Reset & Account Unlock Procedure",
+    "category": "access_identity",
+    "tags": ["password", "reset", "unlock", "sso", "active directory", "expired", "login"],
+    "source_url": "https://intranet.company.local/it/password-reset",
+    "content": "To reset a forgotten or expired corporate password:\n\n1. Self-Service Portal: Visit https://password.corp.internal and choose 'Forgot Password'. Verify your identity using your enrolled MFA method or recovery email.\n\n2. Password Policy Requirements: Minimum 14 characters, must not match your previous 12 passwords, and must not contain your username or common dictionary words. Passphrases are encouraged.\n\n3. Syncing Cached Credentials: After resetting your password while remote, connect to the VPN and lock/unlock your workstation so local Windows/macOS caches sync with Active Directory.\n\n4. Account Lockout: Wait 15 minutes for automatic unlock, or submit a ticket if lockout repeats immediately (often caused by stale credentials saved on a mobile email app or old browser session)."
+  },
+  {
+    "id": "KB-004",
+    "title": "Suspected Phishing Email & Security Incident Response",
+    "category": "security",
+    "tags": ["phishing", "malware", "ransomware", "breach", "suspicious email", "security incident", "compromised"],
+    "source_url": "https://intranet.company.local/security/incident-response",
+    "content": "CRITICAL SECURITY PROCEDURE: Follow these steps immediately if you suspect phishing, malware, or unauthorized account access.\n\n1. Do Not Click or Forward: Do not click links, open attachments, or reply to the sender. Do not forward the email casually—use the 'Report Phishing' button in Outlook/Gmail.\n\n2. If You Clicked a Link or Entered Credentials: Disconnect your device from Wi-Fi/Ethernet immediately (turn on Airplane Mode). Do NOT power off the laptop if malware is suspected so forensic memory remains intact.\n\n3. Change Passwords from a Clean Device: From another trusted device, immediately reset your corporate password and revoke active SSO sessions.\n\n4. Escalate Immediately: Any suspected credential compromise, ransomware note, unauthorized data transfer, or suspicious MFA prompt is classified as a P1 Critical Security Incident and is immediately escalated to Security Operations (SecOps)."
+  },
+  {
+    "id": "KB-005",
+    "title": "Email & Outlook / Gmail Synchronization Issues",
+    "category": "email_collab",
+    "tags": ["email", "outlook", "gmail", "sync", "calendar", "bounce", "attachment", "teams", "slack"],
+    "source_url": "https://intranet.company.local/it/email-issues",
+    "content": "If Outlook, Gmail, or calendar invites are not syncing properly:\n\n1. Check Service Status: Confirm there is no active Microsoft 365 / Google Workspace outage on the internal status page.\n\n2. Verify Webmail: Sign in via webmail (outlook.office.com or mail.google.com). If emails appear in webmail, the issue is isolated to your desktop client.\n\n3. Rebuild Local Profile / Cache: In Outlook desktop, turn off Cached Exchange Mode, restart, and re-enable it. Clear browser cache for webmail issues.\n\n4. Attachment Size Limits: Maximum outgoing email size is 25 MB. For larger files, upload to SharePoint/Google Drive and share a view-only link.\n\n5. Shared Mailbox Access: Shared mailbox permissions take up to 60 minutes to propagate after approval by the mailbox owner."
+  },
+  {
+    "id": "KB-006",
+    "title": "Software Installation & License Request Process",
+    "category": "software",
+    "tags": ["software", "install", "license", "admin rights", "vscode", "figma", "jetbrains", "adobe"],
+    "source_url": "https://intranet.company.local/it/software-requests",
+    "content": "Standard users do not have local administrator rights for security compliance.\n\n1. Company Software Portal: Check the self-service catalog (Company Portal on Windows, Self Service on macOS) first. Pre-approved tools like VS Code, Docker Desktop, Slack, Zoom, and Postman install with one click.\n\n2. Paid License Requests: Tools such as Figma, JetBrains, Adobe Creative Cloud, or Copilot require manager approval and cost-center code before provisioning.\n\n3. Unlisted Software Security Review: Open-source or third-party apps not in the catalog require a lightweight vendor/security check (typically 2-3 business days).\n\n4. Temporary Admin Elevation: Developers needing one-time elevated rights can request a 2-hour JIT elevation ticket stating the exact installer and business justification."
+  },
+  {
+    "id": "KB-007",
+    "title": "Laptop Slowness, High CPU & Battery Troubleshooting",
+    "category": "hardware",
+    "tags": ["laptop", "slow", "freeze", "cpu", "memory", "ram", "battery", "overheating", "crash", "bsod"],
+    "source_url": "https://intranet.company.local/it/laptop-performance",
+    "content": "Resolve common laptop performance and battery issues:\n\n1. Reboot Regularly: Check uptime in Task Manager (Windows) or Activity Monitor (macOS). A full restart once per week clears memory leaks and applies pending security updates.\n\n2. Identify Resource Hogs: Sort running processes by CPU and Memory. Excess browser tabs, local Docker builds, and stalled antivirus scans are the most frequent culprits.\n\n3. Disk Space Check: Keep at least 15% (or 25 GB) of free SSD space. Run Disk Cleanup or remove old downloads and unused container images.\n\n4. Battery Degradation: If battery health drops below 75% or swells physically, stop using the charger immediately and submit a Hardware Replacement ticket.\n\n5. Frequent Crashes / Blue Screen: Capture the stop code or crash timestamp and include it in a ticket so IT can run remote diagnostics."
+  },
+  {
+    "id": "KB-008",
+    "title": "Office Wi-Fi, Ethernet & Network Connectivity Guide",
+    "category": "network",
+    "tags": ["wifi", "wi-fi", "ethernet", "no internet", "slow network", "dns", "corp-secure", "guest wifi"],
+    "source_url": "https://intranet.company.local/it/office-network",
+    "content": "Steps for resolving office network issues:\n\n1. Select the Correct SSID: Employees must connect to `Corp-Secure` using enterprise SSO credentials. `Corp-Guest` isolates devices from internal printers and file servers.\n\n2. Forget and Reconnect: If certificates rotated, forget `Corp-Secure`, reconnect, and trust the corporate root certificate.\n\n3. Wired Dock Issues: Unplug the USB-C/Thunderbolt dock power for 30 seconds and test the Ethernet cable on another port.\n\n4. Widespread Outage: If an entire floor or office loses connectivity, report it immediately with the office location and floor number so Infrastructure can investigate the access point or switch."
+  },
+  {
+    "id": "KB-009",
+    "title": "New Employee IT Onboarding Checklist",
+    "category": "onboarding",
+    "tags": ["onboarding", "new hire", "starter", "equipment", "first day", "account setup", "access"],
+    "source_url": "https://intranet.company.local/it/onboarding",
+    "content": "Standard IT onboarding timeline for new hires:\n\n1. Pre-Start (5 Business Days Before): Hiring manager submits the New Hire Onboarding form with role, department, hardware preference (Mac/Windows), and required SaaS apps.\n\n2. Day 1 Accounts: Corporate email, SSO (Okta), Slack/Teams, HRIS, and password manager invitations are sent to the personal email on file.\n\n3. First Login Security: Set a 14+ character passphrase, enroll at least two MFA methods (Authenticator app + backup codes), and confirm device disk encryption (BitLocker/FileVault) is enabled.\n\n4. Role-Based Access: Engineering gets GitHub, Jira, and staging VPN access automatically upon manager sign-off. Production access requires separate least-privilege approval."
+  },
+  {
+    "id": "KB-010",
+    "title": "GitHub, CI/CD Pipeline & Cloud Access (AWS/GCP/Azure)",
+    "category": "cloud_devops",
+    "tags": ["github", "git", "ssh", "ci/cd", "aws", "gcp", "azure", "production", "outage", "deploy", "kubernetes"],
+    "source_url": "https://intranet.company.local/engineering/cloud-access",
+    "content": "Engineering access and deployment troubleshooting:\n\n1. GitHub Access & SSH Keys: Ensure your SSH key is registered in GitHub and authorized for SSO under the corporate organization. Personal access tokens expire every 90 days.\n\n2. Cloud Role Access (AWS/GCP/Azure): Production environments use short-lived SSO roles via IAM Identity Center. Submit an access request specifying the exact role, environment, and justification.\n\n3. CI/CD Build Failures: Check whether the failure is a code test error, expired secret/token, or runner queue outage before escalating.\n\n4. Production Outage: Any customer-facing downtime, P1 deployment rollback failure, or database outage must be escalated immediately to Infrastructure & SRE with the service name, error rate, and incident start time."
+  },
+  {
+    "id": "KB-011",
+    "title": "Printer Setup, Paper Jams & Badge Release",
+    "category": "hardware",
+    "tags": ["printer", "printing", "scanner", "toner", "paper jam", "badge", "follow-me"],
+    "source_url": "https://intranet.company.local/it/printers",
+    "content": "All office printers use secure Follow-Me badge printing:\n\n1. Adding the Printer: Connect to `Corp-Secure` Wi-Fi and install `Corp-FollowMe-Print` from the Company Software Portal.\n\n2. Releasing Print Jobs: Tap your employee badge at any multifunction printer to release queued jobs. Unreleased jobs automatically purge after 24 hours.\n\n3. Stuck Queue: Cancel pending documents from the OS print queue, restart the Print Spooler service, and resubmit.\n\n4. Toner or Paper Jam: Do not force jammed paper or open fuser units. Submit a Facilities/Hardware ticket with the printer ID label (e.g., FL3-PRT-02)."
+  },
+  {
+    "id": "KB-012",
+    "title": "Data Backup, OneDrive/Drive Recovery & Deleted Files",
+    "category": "software",
+    "tags": ["backup", "restore", "deleted file", "onedrive", "google drive", "sharepoint", "data loss"],
+    "source_url": "https://intranet.company.local/it/data-recovery",
+    "content": "Recovering accidentally deleted or overwritten files:\n\n1. Recycle Bin / Trash: Check OneDrive, Google Drive, or SharePoint Recycle Bin first. Deleted items are retained for 30 days.\n\n2. Version History: Right-click the file in cloud storage and select 'Version History' to roll back an accidental overwrite.\n\n3. Second-Stage Recovery: If permanently deleted within the last 93 days, IT can restore items from the enterprise backup vault. Provide the exact file path, owner, and approximate deletion date.\n\n4. Local-Only Files: Files stored outside synced folders (e.g., temporary Desktop folders not backed up) may not be recoverable. Always keep active work in synced corporate folders."
+  },
+  {
+    "id": "KB-013",
+    "title": "Hardware Replacement, Monitors & Peripherals Request",
+    "category": "hardware",
+    "tags": ["monitor", "keyboard", "mouse", "headset", "dock", "replacement", "broken", "damaged", "hardware"],
+    "source_url": "https://intranet.company.local/it/hardware-requests",
+    "content": "Standard hardware lifecycle and peripheral requests:\n\n1. Refresh Cycle: Laptops are eligible for refresh every 3 years. Submit a ticket 30 days prior to warranty expiration.\n\n2. Broken or Damaged Equipment: Include photos, asset tag number (bottom of laptop), and shipping address. For accidental drops causing total inability to work, IT provides a loaner device within 1 business day.\n\n3. Peripherals: Standard keyboards, mice, USB-C hubs, and headsets are pre-approved for new hires and replacements. Ergonomic or ultrawide monitors require manager approval."
+  },
+  {
+    "id": "KB-014",
+    "title": "Video Conferencing (Zoom / Teams) Audio & Camera Fixes",
+    "category": "email_collab",
+    "tags": ["zoom", "teams", "microphone", "camera", "webcam", "audio", "screen share", "meeting"],
+    "source_url": "https://intranet.company.local/it/video-conferencing",
+    "content": "Quick fixes for meeting audio, webcam, and screen sharing issues:\n\n1. OS Privacy Permissions: On macOS go to System Settings > Privacy & Security > Screen Recording / Camera / Microphone and ensure Zoom/Teams is toggled ON. Restart the app afterward.\n\n2. Audio Device Selection: Verify the correct headset is selected inside both the OS sound settings and the meeting app (not the monitor HDMI speaker).\n\n3. Choppy Video or Lag: Disable HD video temporarily, close bandwidth-heavy uploads, and test on Ethernet if available.\n\n4. Conference Room Systems: Reboot the room tablet controller by holding the power option or contact AV support with the room name."
+  },
+  {
+    "id": "KB-015",
+    "title": "Database & Internal Application Outage Escalation Policy",
+    "category": "cloud_devops",
+    "tags": ["database", "outage", "down", "500 error", "api", "latency", "incident", "sev1", "production down"],
+    "source_url": "https://intranet.company.local/engineering/escalation-policy",
+    "content": "Escalation matrix for internal application and database outages:\n\n1. Severity Definitions:\n- P1 Critical (SLA 1h): Complete production outage, security breach, data corruption, or >25% of users unable to work.\n- P2 High (SLA 4h): Core business function degraded with no simple workaround, or single-team lockout.\n- P3 Medium (SLA 24h): Non-critical bug, single-user hardware/software issue with a workaround.\n- P4 Low (SLA 72h): General how-to question, minor cosmetic issue, or standard access request.\n\n2. Required Incident Details: Include affected service name, UTC timestamp, number of impacted users, error message/HTTP status code, and any recent deployment changes.\n\n3. Communication: For P1 incidents, Infrastructure & SRE is paged immediately and updates stakeholders every 30 minutes until resolution."
+  }
+]
