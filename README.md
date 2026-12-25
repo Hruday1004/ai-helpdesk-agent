@@ -9,6 +9,18 @@
 </p>
 
 <p align="center">
+  <a href="https://ai-helpdesk-agent-oqie.onrender.com">
+    <img src="https://img.shields.io/badge/Live%20Demo-Render%20Cloud-46E3B7?style=for-the-badge&logo=render&logoColor=0f172a" alt="Live Demo" />
+  </a>
+  <a href="https://ai-helpdesk-agent-oqie.onrender.com/docs">
+    <img src="https://img.shields.io/badge/API%20Docs-Swagger%20UI-85EA2D?style=for-the-badge&logo=swagger&logoColor=0f172a" alt="Swagger Docs" />
+  </a>
+  <a href="https://ai-helpdesk-agent-oqie.onrender.com/login">
+    <img src="https://img.shields.io/badge/Auth-Sign%20In%20%2F%20Sign%20Up-2563EB?style=for-the-badge" alt="Sign In / Sign Up" />
+  </a>
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/FastAPI-0.115%2B-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
   <img src="https://img.shields.io/badge/Scikit--learn-TF--IDF%20RAG-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="Scikit-learn" />
@@ -70,13 +82,13 @@ Instead of forcing users to wait in ticket queues for common issues, the platfor
 > *Illustrative showcase of the IT Help Desk dashboard and **Buzzy**, the interactive 3D flying bee support assistant.*
 
 ### Built-In Web Pages
-| Route | Description |
-| :--- | :--- |
-| `http://127.0.0.1:8000/` | Main Operations Dashboard (**AI Support Desk**, **Ticket Queue**, **Knowledge Base**, **Analytics & SLA**) + **3D Bee Chatbot** |
-| `http://127.0.0.1:8000/login` | Dedicated Sign In page (supports username or email) |
-| `http://127.0.0.1:8000/signup` | Dedicated Sign Up page with password visibility toggle & validation |
-| `http://127.0.0.1:8000/docs` | Interactive OpenAPI / Swagger UI to inspect and test every endpoint live |
-| `http://127.0.0.1:8000/redoc` | Clean API reference documentation |
+| Route | Live URL | Description |
+| :--- | :--- | :--- |
+| `/` | [Open Dashboard](https://ai-helpdesk-agent-oqie.onrender.com/) | Main Operations Dashboard (**AI Support Desk**, **Ticket Queue**, **Knowledge Base**, **Analytics & SLA**) + **3D Bee Chatbot** |
+| `/login` | [Open Sign In](https://ai-helpdesk-agent-oqie.onrender.com/login) | Dedicated Sign In page (supports username or email) |
+| `/signup` | [Open Sign Up](https://ai-helpdesk-agent-oqie.onrender.com/signup) | Dedicated Sign Up page with password visibility toggle & validation |
+| `/docs` | [Open Swagger UI](https://ai-helpdesk-agent-oqie.onrender.com/docs) | Interactive OpenAPI / Swagger UI to inspect and test every endpoint live |
+| `/redoc` | [Open ReDoc](https://ai-helpdesk-agent-oqie.onrender.com/redoc) | Clean API reference documentation |
 
 ---
 
