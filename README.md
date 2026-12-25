@@ -148,7 +148,7 @@ Buzzy isn't just a static chat bubble — it is handcrafted in pure SVG/CSS 3D a
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/<YOUR-USERNAME>/ai-helpdesk-agent.git
+git clone https://github.com/Hruday1004/ai-helpdesk-agent.git
 cd ai-helpdesk-agent
 ```
 
